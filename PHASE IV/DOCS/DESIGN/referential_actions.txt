@@ -1,0 +1,31 @@
+# SafeRoad Kigali — Referential Actions
+
+**Name:** Shimwa Elois Arnaud  
+**Student ID:** 20251IMA112  
+**Group:** D  
+**Project:** SafeRoad Kigali  
+**Phase:** IV — Task 4
+
+## 1. Referential Action Decisions
+
+| Parent table | Child table | Delete rule | Justification |
+|---|---|---|---|
+| TIME_BAND | CRASH | ON DELETE SET NULL | Preserve crash records if a time-band record is deleted. |
+| ROAD_TYPE | CRASH | ON DELETE SET NULL | Preserve historical crash records. |
+| ROAD_CONDITION | CRASH | ON DELETE SET NULL | Keep crash records even if a road-condition lookup is removed. |
+| WEATHER_CONDITION | CRASH | ON DELETE SET NULL | Preserve crash history. |
+| CRASH_TYPE | CRASH | ON DELETE SET NULL | Preserve crash records if a crash-type lookup is removed. |
+| CRASH | CRASH_PARTY | ON DELETE CASCADE | Parties cannot exist independently of their crash. |
+| CRASH | CRASH_PERSON | ON DELETE CASCADE | Persons cannot exist independently of their crash. |
+| VEHICLE_TYPE | CRASH_PARTY | NO ACTION | Prevent deleting a vehicle type that is still referenced. |
+| TIME_BAND | PATTERN_ALERT | NO ACTION | Protect alert records from losing their time-band reference. |
+| ROAD_TYPE | PATTERN_ALERT | NO ACTION | Protect alert records from losing their road-type reference. |
+| PATTERN_ALERT | ENFORCEMENT_ACTION | NO ACTION | Preserve alerts referenced by enforcement actions. |
+
+## 2. ON UPDATE CASCADE
+
+Oracle Database does not support `ON UPDATE CASCADE` as a foreign-key action. If a referenced primary key must change, the update must be handled through a controlled transaction that preserves referential integrity.
+
+## 3. Conclusion
+
+The selected referential actions protect historical crash information, remove dependent records when a crash is deleted, and prevent deletion of parent records that are still required by operational records.

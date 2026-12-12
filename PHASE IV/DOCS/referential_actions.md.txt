@@ -1,0 +1,11 @@
+# Referential Actions — SafeRoad Kigali
+
+The database uses three referential actions:
+
+1. **ON DELETE SET NULL:** Used between CRASH and lookup tables such as TIME_BAND, ROAD_TYPE, ROAD_CONDITION, WEATHER_CONDITION and CRASH_TYPE. When a referenced lookup record is deleted, the corresponding foreign key in CRASH becomes NULL. This preserves historical crash records.
+
+2. **ON DELETE CASCADE:** Used between CRASH and CRASH_PARTY, and between CRASH and CRASH_PERSON. When a crash is deleted, its related party and person records are automatically deleted.
+
+3. **NO ACTION (Oracle default):** Used between PATTERN_ALERT and ENFORCEMENT_ACTION, and other relationships where child records should prevent deletion of a referenced parent. This protects operational records from accidental deletion.
+
+**ON UPDATE CASCADE:** Oracle Database does not support ON UPDATE CASCADE. A referenced primary key cannot be changed while child records depend on it. If a key change is required, related foreign keys must be updated in a controlled transaction, or a new parent record must be created and references migrated safely.

@@ -1,0 +1,231 @@
+# SafeRoad Kigali — Phase IV Data Dictionary
+
+**Student:** Shimwa Elois Arnaud  
+**Student ID:** 20251IMA112  
+**Group:** D  
+**Project:** SafeRoad Kigali — Road Crash Risk-Pattern Alert and Police Response System  
+**Database:** Oracle Database 21c  
+**PDB:** FRI_20251IMA112_ELOIS_SR_DB
+
+## 1. Table purposes and normalization
+
+| Table | Purpose and design justification |
+|---|---|
+| TIME_BAND | Stores the three time categories: Dawn, Day and Night. Separates repeated descriptions from crash records. |
+| ROAD_TYPE | Stores road surface categories such as Asphalt and Soil. |
+| ROAD_CONDITION | Stores road surface conditions such as Dry and Wet or Damaged. |
+| WEATHER_CONDITION | Stores weather categories such as Clear and Unclear. |
+| CRASH_TYPE | Stores crash classifications such as Collision and Runover. |
+| VEHICLE_TYPE | Stores vehicle and road-user categories to avoid repeating their descriptions in crash-party records. |
+| CRASH | Stores one road crash and its circumstances. It references lookup tables instead of repeating descriptive text. |
+| CRASH_PARTY | Stores the vehicles or road users involved in each crash. Its composite key allows multiple parties in one crash. |
+| CRASH_PERSON | Stores person-related information associated with a crash. Its composite key identifies each person within a crash. |
+| PATTERN_ALERT | Stores detected risk patterns based on time band and road type, including counts, thresholds and alert status. |
+| ENFORCEMENT_ACTION | Records police responses associated with pattern alerts. |
+| AUDIT_LOG | Records database activities, including INSERT, UPDATE, DELETE and DENIED actions. |
+
+### Normalization to Third Normal Form (3NF)
+
+The design follows 3NF because:
+
+1. Each table stores one main subject or type of information.
+2. Each table has a primary key that uniquely identifies its records.
+3. Non-key attributes describe the key, the whole key and nothing but the key.
+4. Lookup tables remove repeated descriptive values from the CRASH table.
+5. CRASH_PARTY and CRASH_PERSON separate repeating groups of parties and people from the main CRASH record.
+6. PATTERN_ALERT and ENFORCEMENT_ACTION separate risk detection from the police response process.
+
+The CRASH_PARTY and CRASH_PERSON tables use composite primary keys because a crash can contain multiple parties and people.
+
+## 2. Column data dictionary
+
+**Notation:** PK = Primary Key; FK = Foreign Key; UQ = Unique; CK = Check constraint.
+
+### TIME_BAND
+
+Purpose: Stores the time categories associated with crashes and alerts.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| TIME_BAND_ID | NUMBER(10,0) | No | PK | Unique identifier for each time category. |
+| TIME_BAND_NAME | VARCHAR2(30) | No | UQ | Stores Dawn, Day or Night. Prevents duplicate category names. |
+
+### ROAD_TYPE
+
+Purpose: Stores road surface categories.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| ROAD_TYPE_ID | NUMBER(10,0) | No | PK | Identifies each road type. |
+| ROAD_TYPE_NAME | VARCHAR2(50) | No | UQ | Stores the road surface category, such as Asphalt or Soil. |
+
+### ROAD_CONDITION
+
+Purpose: Stores the condition of the road surface.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| ROAD_CONDITION_ID | NUMBER(10,0) | No | PK | Identifies each road condition. |
+| ROAD_CONDITION_NAME | VARCHAR2(50) | No | UQ | Stores the road condition description. |
+
+### WEATHER_CONDITION
+
+Purpose: Stores weather categories during crashes.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| WEATHER_ID | NUMBER(10,0) | No | PK | Identifies each weather category. |
+| WEATHER_NAME | Verify in Oracle | Verify | UQ | Stores the weather description, such as Clear or Unclear. |
+
+### CRASH_TYPE
+
+Purpose: Stores the classification of a road crash.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| CRASH_TYPE_ID | NUMBER(10,0) | No | PK | Identifies each crash type. |
+| CRASH_TYPE_NAME | VARCHAR2(50) | No | UQ | Stores the crash classification, such as Collision or Runover. |
+
+### VEHICLE_TYPE
+
+Purpose: Stores vehicle and road-user categories.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| VEHICLE_TYPE_ID | NUMBER(10,0) | No | PK | Identifies each vehicle or road-user type. |
+| VEHICLE_TYPE_NAME | VARCHAR2(50) | No | UQ | Stores car, truck, bus, motorcycle, bicycle or pedestrian. |
+| VEHICLE_CATEGORY | VARCHAR2(50) | Yes | — | Groups a vehicle or road user into a broader category. |
+
+### CRASH
+
+Purpose: Stores the main information about each reported road crash.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| CRASH_ID | NUMBER(10,0) | No | PK | Unique identifier for each crash. |
+| OUTCOME | NUMBER(1,0) | Yes | CK | Stores the recorded outcome code, restricted to 0 or 1. |
+| DAY_CRASH | NUMBER(1,0) | Yes | CK | Stores the day code, restricted to values from 1 to 7. |
+| TIME_BAND_ID | NUMBER(10,0) | Yes | FK | References TIME_BAND. May be unknown in historical records. |
+| ROAD_TYPE_ID | NUMBER(10,0) | Yes | FK | References ROAD_TYPE. |
+| ROAD_CONDITION_ID | NUMBER(10,0) | Yes | FK | References ROAD_CONDITION. |
+| WEATHER_ID | NUMBER(10,0) | Yes | FK | References WEATHER_CONDITION. |
+| VISIBILITY | NUMBER(1,0) | Yes | CK | Stores a visibility code from 1 to 3. |
+| CRASH_TYPE_ID | NUMBER(10,0) | Yes | FK | References CRASH_TYPE. |
+| ENTERED_BY | VARCHAR2(100) | Yes | — | Identifies the user who entered a crash. Historical records may not have this information. |
+| CREATED_AT | TIMESTAMP(6) | No | NOT NULL | Records when the crash record was created. |
+
+### CRASH_PARTY
+
+Purpose: Stores the parties or vehicles involved in each crash.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| CRASH_ID | NUMBER(10,0) | No | Composite PK, FK | Identifies the crash and references CRASH. |
+| PARTY_NO | NUMBER(3,0) | No | Composite PK, CK | Identifies the party's sequence within the crash; restricted to 1 or 2. |
+| VEHICLE_TYPE_ID | NUMBER(10,0) | No | FK | References VEHICLE_TYPE to identify the party's vehicle or road-user type. |
+
+### CRASH_PERSON
+
+Purpose: Stores person-related details associated with each crash.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| CRASH_ID | NUMBER(10,0) | No | Composite PK, FK | Identifies the crash associated with the person. |
+| PERSON_NO | NUMBER(3,0) | No | Composite PK | Identifies the person's sequence within the crash. |
+| GENDER | VARCHAR2(10) | Yes | CK | Stores gender when available; accepted values are male and female. |
+| AGE | NUMBER(3,0) | Yes | CK | Stores age in years. NULL is allowed when age is unavailable. |
+
+### PATTERN_ALERT
+
+Purpose: Stores alerts generated for potentially risky crash patterns.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| ALERT_ID | NUMBER(10,0) | No | PK | Unique identifier for each alert. |
+| TIME_BAND_ID | NUMBER(10,0) | No | FK | References TIME_BAND to identify the time category of the risk pattern. |
+| ROAD_TYPE_ID | NUMBER(10,0) | No | FK | References ROAD_TYPE to identify the road category of the risk pattern. |
+| SEVERE_COUNT | NUMBER(10,0) | No | CK | Stores the number of severe crashes in the pattern; cannot be negative. |
+| THRESHOLD | NUMBER(10,0) | No | CK | Stores the number required to trigger an alert; cannot be negative. |
+| STATUS | VARCHAR2(10) | No | CK | Stores OPEN or CLOSED to show the alert's current status. |
+| CREATED_AT | TIMESTAMP(6) | No | NOT NULL | Records when the alert was created. |
+| CLOSED_AT | TIMESTAMP(6) | Yes | — | Records when the alert was closed. It remains NULL while open. |
+
+### ENFORCEMENT_ACTION
+
+Purpose: Stores police actions taken in response to pattern alerts.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| ACTION_ID | NUMBER(10,0) | No | PK | Unique identifier for each enforcement action. |
+| ALERT_ID | NUMBER(10,0) | No | FK | References PATTERN_ALERT to identify the alert being addressed. |
+| ACTION_TYPE | VARCHAR2(30) | No | CK | Stores Patrol, checkpoint, signage or awareness campaign. |
+| ACTION_DATE | DATE | No | NOT NULL | Records the date of the enforcement action. |
+| NOTES | VARCHAR2(1000) | Yes | — | Stores additional information about the action. |
+| RECORDED_BY | VARCHAR2(100) | No | NOT NULL | Identifies the person who recorded the action. |
+
+### AUDIT_LOG
+
+Purpose: Stores a history of database activities and attempted actions.
+
+| Column | Oracle data type | NULL? | Constraint | Why / description |
+|---|---|---|---|---|
+| LOG_ID | NUMBER(10,0) | No | PK | Unique identifier for each audit record. |
+| TABLE_NAME | VARCHAR2(30) | No | NOT NULL | Identifies the database table affected. |
+| ACTION | VARCHAR2(10) | No | CK | Stores INSERT, UPDATE, DELETE or DENIED. |
+| CHANGED_BY | VARCHAR2(100) | No | NOT NULL | Identifies the user who performed or attempted the action. |
+| CHANGED_AT | TIMESTAMP(6) | No | NOT NULL | Records when the action occurred. |
+| DETAILS | VARCHAR2(1000) | Yes | — | Provides additional information about the activity. |
+
+## 3. Foreign-key decision table
+
+| Foreign key relationship | Delete rule | Reason |
+|---|---|---|
+| CRASH.TIME_BAND_ID → TIME_BAND | ON DELETE SET NULL | Retains historical crash records if a time category is removed. |
+| CRASH.ROAD_TYPE_ID → ROAD_TYPE | ON DELETE SET NULL | Preserves crash records if a road category is removed. |
+| CRASH.ROAD_CONDITION_ID → ROAD_CONDITION | ON DELETE SET NULL | Preserves crash records if a road condition is removed. |
+| CRASH.WEATHER_ID → WEATHER_CONDITION | ON DELETE SET NULL | Preserves crash records if a weather category is removed. |
+| CRASH.CRASH_TYPE_ID → CRASH_TYPE | ON DELETE SET NULL | Retains the crash record if its classification is removed. |
+| CRASH_PARTY.CRASH_ID → CRASH | ON DELETE CASCADE | A crash party cannot exist without its parent crash. |
+| CRASH_PERSON.CRASH_ID → CRASH | ON DELETE CASCADE | A crash person record cannot exist without its parent crash. |
+| CRASH_PARTY.VEHICLE_TYPE_ID → VEHICLE_TYPE | NO ACTION | Prevents deletion of a vehicle type that is still referenced. |
+| PATTERN_ALERT.TIME_BAND_ID → TIME_BAND | NO ACTION | Protects the time category used by an existing alert. |
+| PATTERN_ALERT.ROAD_TYPE_ID → ROAD_TYPE | NO ACTION | Protects the road category used by an existing alert. |
+| ENFORCEMENT_ACTION.ALERT_ID → PATTERN_ALERT | NO ACTION | Prevents deletion of an alert that has recorded enforcement actions. |
+
+### Oracle update rule
+
+Oracle does not support `ON UPDATE CASCADE`. Therefore, primary-key updates must be handled through a controlled transaction. The referenced parent key and dependent foreign keys must be updated in a safe order, or the key should remain unchanged. Using stable surrogate primary keys reduces the need to update referenced keys.
+
+## 4. Indexing decisions
+
+Indexes support joins, filtering and foreign-key operations.
+
+- Indexes were created on foreign-key columns to improve joins and referential operations.
+- A composite index on CRASH(TIME_BAND_ID, ROAD_TYPE_ID) supports queries that filter by both time band and road type.
+- The unique constraint on VEHICLE_TYPE_NAME provides a unique index, so a second identical unique index was unnecessary.
+- The indexes were stored in the SAFEROAD_IDX tablespace where manually created.
+
+## 5. Data-loading and validation summary
+
+The source dataset contained 2,588 rows. After duplicate removal and exclusion of the empty record, the main crash table contains 2,531 records.
+
+| Table | Loaded records |
+|---|---:|
+| TIME_BAND | 3 |
+| ROAD_TYPE | 2 |
+| ROAD_CONDITION | 2 |
+| WEATHER_CONDITION | 2 |
+| CRASH_TYPE | 2 |
+| VEHICLE_TYPE | 6 |
+| CRASH | 2,531 |
+| CRASH_PARTY | 4,703 |
+| CRASH_PERSON | 2,463 |
+| PATTERN_ALERT | 0 |
+| ENFORCEMENT_ACTION | 0 |
+| AUDIT_LOG | 0 |
+
+The operational tables are empty because the historical source dataset does not contain pattern alerts, enforcement actions or audit events. These records are expected to be created during system operation.
+
+Validation checks found zero orphan records in CRASH_PARTY and CRASH_PERSON. The table-constraint validation query excludes Oracle object constraints associated with the read-only view.
+
+**Important:** The meaning of the coded fields OUTCOME, DAY_CRASH and VISIBILITY should not be assumed without confirmation from the original dataset documentation.

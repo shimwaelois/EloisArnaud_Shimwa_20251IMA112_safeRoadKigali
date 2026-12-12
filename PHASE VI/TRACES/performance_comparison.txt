@@ -1,0 +1,42 @@
+# PHASE VI — TKPROF PERFORMANCE COMPARISON
+
+**Student:** Shimwa Elois Arnaud  
+**Student ID:** 20251IMA112  
+**Group:** D  
+**Project:** SafeRoad Kigali
+
+## Transaction 1 — Separate COUNT Queries
+
+The first transaction counted records in the CRASH table and CRASH_PARTY table separately.
+
+- Parse calls: 5
+- Execute calls: 6
+- Fetch calls: 1
+- Total calls: 12
+- Consistent buffer reads: 18
+- CPU time: 0.00 seconds
+- Elapsed time: 0.02 seconds
+
+The CRASH count query used an index fast full scan on PK_CRASH.
+
+## Transaction 2 — JOIN Query
+
+The second transaction counted records by joining CRASH and CRASH_PARTY.
+
+- Parse calls: 2
+- Execute calls: 3
+- Fetch calls: 1
+- Total calls: 6
+- Consistent buffer reads: 33
+- CPU time: 0.01 seconds
+- Elapsed time: 0.00 seconds
+
+The execution plan used an index fast full scan on IDX_PARTY_VEHICLE.
+
+## Comparison and Conclusion
+
+Transaction 2 had fewer total calls than Transaction 1 (6 compared with 12). However, it used more consistent buffer reads (33 compared with 18).
+
+Both transactions completed very quickly. The results show that fewer database calls do not always mean fewer buffer reads. The JOIN query accessed more data, so its buffer usage was higher.
+
+For further improvement, suitable indexes should be reviewed and execution plans monitored. More realistic performance testing with larger workloads would provide a stronger comparison.

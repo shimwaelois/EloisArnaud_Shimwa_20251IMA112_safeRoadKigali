@@ -1,0 +1,94 @@
+
+
+-- Name: Shimwa Elois Arnaud
+-- Student ID: 20251IMA112
+-- Group: D
+-- Project: SafeRoad Kigali
+-- Phase IV: Table Creation
+
+CREATE TABLE TIME_BAND (
+    time_band_id NUMBER(10),
+    time_band_name VARCHAR2(30)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE ROAD_TYPE (
+    road_type_id NUMBER(10),
+    road_type_name VARCHAR2(50)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE ROAD_CONDITION (
+    road_condition_id NUMBER(10),
+    road_condition_name VARCHAR2(50)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE WEATHER_CONDITION (
+    weather_id NUMBER(10),
+    weather_name VARCHAR2(50)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE CRASH_TYPE (
+    crash_type_id NUMBER(10),
+    crash_type_name VARCHAR2(50)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE VEHICLE_TYPE (
+    vehicle_type_id NUMBER(10),
+    vehicle_type_name VARCHAR2(50),
+    vehicle_category VARCHAR2(50)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE CRASH (
+    crash_id NUMBER(10),
+    outcome NUMBER(1),
+    day_crash NUMBER(1),
+    time_band_id NUMBER(10),
+    road_type_id NUMBER(10),
+    road_condition_id NUMBER(10),
+    weather_id NUMBER(10),
+    visibility NUMBER(1),
+    crash_type_id NUMBER(10),
+    entered_by VARCHAR2(100),
+    created_at TIMESTAMP
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE CRASH_PARTY (
+    crash_id NUMBER(10),
+    party_no NUMBER(3),
+    vehicle_type_id NUMBER(10)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE CRASH_PERSON (
+    crash_id NUMBER(10),
+    person_no NUMBER(3),
+    gender VARCHAR2(10),
+    age NUMBER(3)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE PATTERN_ALERT (
+    alert_id NUMBER(10),
+    time_band_id NUMBER(10),
+    road_type_id NUMBER(10),
+    severe_count NUMBER(10),
+    threshold NUMBER(10),
+    status VARCHAR2(10),
+    created_at TIMESTAMP,
+    closed_at TIMESTAMP
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE ENFORCEMENT_ACTION (
+    action_id NUMBER(10),
+    alert_id NUMBER(10),
+    action_type VARCHAR2(30),
+    action_date DATE,
+    notes VARCHAR2(1000),
+    recorded_by VARCHAR2(100)
+) TABLESPACE SAFEROAD_DATA;
+
+CREATE TABLE AUDIT_LOG (
+    log_id NUMBER(10),
+    table_name VARCHAR2(30),
+    action VARCHAR2(10),
+    changed_by VARCHAR2(100),
+    changed_at TIMESTAMP,
+    details VARCHAR2(1000)
+) TABLESPACE SAFEROAD_DATA;

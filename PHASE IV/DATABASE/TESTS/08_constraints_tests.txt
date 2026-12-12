@@ -1,0 +1,25 @@
+-- Name: Shimwa Elois Arnaud
+-- Student ID: 20251IMA112
+-- Group: D
+-- Project: SafeRoad Kigali
+-- Phase IV - Task 3: Constraint Tests
+
+-- 1. Primary Key: duplicate ID test
+INSERT INTO TIME_BAND (time_band_id, time_band_name)
+VALUES (1, 'TEST_BAND');
+
+-- 2. UNIQUE: duplicate name test
+INSERT INTO TIME_BAND (time_band_id, time_band_name)
+VALUES (999, 'Dawn');
+
+-- 3. FOREIGN KEY: invalid crash reference
+INSERT INTO CRASH_PARTY (crash_id, party_no, vehicle_type_id)
+VALUES (999999, 1, 1);
+
+-- 4. NOT NULL: NULL created_at
+INSERT INTO CRASH (crash_id, created_at)
+VALUES (999997, NULL);
+
+-- 5. CHECK: invalid outcome
+INSERT INTO CRASH (crash_id, outcome, created_at)
+VALUES (999996, 5, SYSTIMESTAMP);

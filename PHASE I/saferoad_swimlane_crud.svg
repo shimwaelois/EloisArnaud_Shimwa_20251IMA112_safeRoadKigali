@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1570 775" width="1570" height="775" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="1570" height="775" fill="#ffffff"/>
+<text x="785.0" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">SafeRoad Kigali: Business Process from Crash Report to Closed Hotspot Alert</text>
+<rect x="0" y="50" width="1570" height="180" fill="#E8F1FB" stroke="#555" stroke-width="1.5"/>
+<rect x="0" y="50" width="110" height="180" fill="#C9D3E0" stroke="#555" stroke-width="1.5"/>
+<text transform="translate(60,140.0) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Traffic Officer</text>
+<rect x="0" y="230" width="1570" height="300" fill="#EAF6EC" stroke="#555" stroke-width="1.5"/>
+<rect x="0" y="230" width="110" height="300" fill="#C9D3E0" stroke="#555" stroke-width="1.5"/>
+<text transform="translate(60,380.0) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">SafeRoad Oracle System</text>
+<rect x="0" y="530" width="1570" height="180" fill="#FDF3E3" stroke="#555" stroke-width="1.5"/>
+<rect x="0" y="530" width="110" height="180" fill="#C9D3E0" stroke="#555" stroke-width="1.5"/>
+<text transform="translate(60,620.0) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">Police Supervisor</text>
+<circle cx="170" cy="140" r="16" fill="#D4EDDA" stroke="#222" stroke-width="1.8"/>
+<text x="170" text-anchor="middle" font-size="11" fill="#111"><tspan x="170" y="174.85">Crash reported</tspan><tspan x="170" y="188.85">to the officer</tspan></text>
+<rect x="220" y="110" width="120" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="280.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="280.0" y="136.775">Enter crash in</tspan><tspan x="280.0" y="151.275">APEX form</tspan></text>
+<circle cx="336" cy="112" r="10" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/>
+<text x="336" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">R</text>
+<polygon points="400,340 460,380 400,420 340,380" fill="#FFF5CC" stroke="#8a6d00" stroke-width="1.8"/>
+<text x="400" text-anchor="middle" font-size="12" fill="#111" font-weight="bold"><tspan x="400" y="376.7">Data</tspan><tspan x="400" y="391.7">valid?</tspan></text>
+<circle cx="446" cy="354" r="10" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/>
+<text x="446" y="358" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">R</text>
+<rect x="340" y="450" width="120" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="400.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="400.0" y="469.525">trg_validate_crash:</tspan><tspan x="400.0" y="484.025">block save, log in</tspan><tspan x="400.0" y="498.525">AUDIT_LOG</tspan></text>
+<circle cx="456" cy="452" r="10" fill="#2E8B57" stroke="#fff" stroke-width="1.5"/>
+<text x="456" y="456" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">C</text>
+<rect x="495" y="350" width="120" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="555.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="555.0" y="369.525">prc_add_crash:</tspan><tspan x="555.0" y="384.025">save crash and</tspan><tspan x="555.0" y="398.525">its victims</tspan></text>
+<circle cx="611" cy="352" r="10" fill="#2E8B57" stroke="#fff" stroke-width="1.5"/>
+<text x="611" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">C</text>
+<rect x="655" y="345" width="140" height="70" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="725.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="725.0" y="369.525">fn_crash_count:</tspan><tspan x="725.0" y="384.025">count crashes at</tspan><tspan x="725.0" y="398.525">location, last 30 days</tspan></text>
+<circle cx="791" cy="347" r="10" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/>
+<text x="791" y="351" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">R</text>
+<polygon points="880,340 940,380 880,420 820,380" fill="#FFF5CC" stroke="#8a6d00" stroke-width="1.8"/>
+<text x="880" text-anchor="middle" font-size="12" fill="#111" font-weight="bold"><tspan x="880" y="376.7">Count</tspan><tspan x="880" y="391.7">≥ 5 ?</tspan></text>
+<circle cx="880" cy="480" r="16" fill="#F8D7DA" stroke="#222" stroke-width="4"/>
+<text x="905" text-anchor="start" font-size="11" fill="#111"><tspan x="905" y="476.85">Crash stored,</tspan><tspan x="905" y="490.85">no alert</tspan></text>
+<rect x="965" y="350" width="120" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="1025.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="1025.0" y="376.775">Create OPEN</tspan><tspan x="1025.0" y="391.275">hotspot alert</tspan></text>
+<circle cx="1081" cy="352" r="10" fill="#2E8B57" stroke="#fff" stroke-width="1.5"/>
+<text x="1081" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">C</text>
+<polygon points="1325,340 1385,380 1325,420 1265,380" fill="#FFF5CC" stroke="#8a6d00" stroke-width="1.8"/>
+<text x="1325" text-anchor="middle" font-size="12" fill="#111" font-weight="bold"><tspan x="1325" y="376.7">Action</tspan><tspan x="1325" y="391.7">recorded?</tspan></text>
+<circle cx="1371" cy="354" r="10" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/>
+<text x="1371" y="358" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">R</text>
+<rect x="1255" y="255" width="140" height="50" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="1325.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="1325.0" y="269.525">trg_close_alert_rule:</tspan><tspan x="1325.0" y="284.025">block close, log in</tspan><tspan x="1325.0" y="298.525">AUDIT_LOG</tspan></text>
+<circle cx="1391" cy="257" r="10" fill="#2E8B57" stroke="#fff" stroke-width="1.5"/>
+<text x="1391" y="261" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">C</text>
+<rect x="1410" y="350" width="120" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="1470.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="1470.0" y="369.525">prc_close_alert:</tspan><tspan x="1470.0" y="384.025">set status CLOSED</tspan><tspan x="1470.0" y="398.525">log in AUDIT_LOG</tspan></text>
+<circle cx="1526" cy="352" r="10" fill="#E08A00" stroke="#fff" stroke-width="1.5"/>
+<text x="1526" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">U</text>
+<circle cx="1470" cy="480" r="16" fill="#F8D7DA" stroke="#222" stroke-width="4"/>
+<text x="1470" text-anchor="middle" font-size="11" fill="#111"><tspan x="1470" y="521.85">Alert closed</tspan></text>
+<rect x="960" y="590" width="130" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="1025.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="1025.0" y="616.775">Review open alert</tspan><tspan x="1025.0" y="631.275">on APEX dashboard</tspan></text>
+<circle cx="1086" cy="592" r="10" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/>
+<text x="1086" y="596" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">R</text>
+<rect x="1110" y="590" width="130" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="1175.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="1175.0" y="616.775">Record police action</tspan><tspan x="1175.0" y="631.275">(prc_record_action)</tspan></text>
+<circle cx="1236" cy="592" r="10" fill="#2E8B57" stroke="#fff" stroke-width="1.5"/>
+<text x="1236" y="596" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">C</text>
+<rect x="1260" y="590" width="130" height="60" rx="10" fill="#fff" stroke="#1F3864" stroke-width="1.8"/>
+<text x="1325.0" text-anchor="middle" font-size="11.5" fill="#111"><tspan x="1325.0" y="616.775">Request to</tspan><tspan x="1325.0" y="631.275">close alert</tspan></text>
+<polyline points="186,140 220,140" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="340,140 400,140 400,340" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="460,380 495,380" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="466" y="372" font-size="11" font-weight="bold" fill="#333" text-anchor="start">Yes</text>
+<polyline points="400,420 400,450" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="408" y="438" font-size="11" font-weight="bold" fill="#333" text-anchor="start">No</text>
+<polyline points="340,480 280,480 280,170" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="288" text-anchor="start" font-size="10.5" fill="#111"><tspan x="288" y="296.925">Correct and</tspan><tspan x="288" y="310.425">resubmit</tspan></text>
+<polyline points="615,380 655,380" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="795,380 820,380" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="940,380 965,380" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="942" y="370" font-size="11" font-weight="bold" fill="#333" text-anchor="start">Yes</text>
+<polyline points="880,420 880,464" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="888" y="446" font-size="11" font-weight="bold" fill="#333" text-anchor="start">No</text>
+<polyline points="1025,410 1025,590" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="1090,620 1110,620" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="1240,620 1260,620" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="1325,590 1325,420" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="1385,380 1410,380" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="1388" y="370" font-size="11" font-weight="bold" fill="#333" text-anchor="start">Yes</text>
+<polyline points="1470,410 1470,464" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<polyline points="1325,340 1325,305" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="1333" y="328" font-size="11" font-weight="bold" fill="#333" text-anchor="start">No</text>
+<polyline points="1255,280 1175,280 1175,590" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="1183" text-anchor="start" font-size="10.5" fill="#111"><tspan x="1183" y="466.925">Record the</tspan><tspan x="1183" y="480.425">action first</tspan></text>
+<circle cx="30" cy="736" r="10" fill="#2E8B57" stroke="#fff" stroke-width="1.5"/>
+<text x="30" y="740" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">C</text>
+<text x="46" y="741" font-size="12" fill="#333">Create record</text>
+<circle cx="160" cy="736" r="10" fill="#2F6DB5" stroke="#fff" stroke-width="1.5"/>
+<text x="160" y="740" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">R</text>
+<text x="176" y="741" font-size="12" fill="#333">Retrieve / consult</text>
+<circle cx="310" cy="736" r="10" fill="#E08A00" stroke="#fff" stroke-width="1.5"/>
+<text x="310" y="740" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">U</text>
+<text x="326" y="741" font-size="12" fill="#333">Update record</text>
+<text x="440" y="741" font-size="12" fill="#333">D (delete/archive): none. Closed alerts stay in HOTSPOT_ALERT as history; nothing is deleted.</text>
+<text x="20" y="762" font-size="11" fill="#555">Rounded box = task, diamond = decision, thin circle = start, thick circle = end. Names such as prc_add_crash are the PL/SQL objects that do the work.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4ODI2YzgwNi1hMzRlLTQzNGItODdhYS0yZGJkYzBiODkwNGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCXR4iEPE3BmD70TomKlR/EAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkMTJjYzgzMS1lNzYzLTRiMTQtOTlmNC1hMWVhN2E1ZTlmODRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoEbykouIMqJ96I7QSuN+kDQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1FSP6zxukW1CHYR/kG3ZRKVaIF3/oJmErdMS4CzBUwekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDBnamBf1etYznxz1Z3Iah4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHDQI2g1osvmmP75WDhrJUMMKvdJarJZXVtSR1IPfjWFZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS8TZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg4MjZjODA2LWEzNGUtNDM0Yi04N2FhLTJkYmRjMGI4OTA0Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUyMDRjMzk4LWI5YzktNDg5ZC1iOGY0LTgyMjcyNjg4NTQ0MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDUVI/rPG6RbUIdhH+QbdlEpVogXf+gmYSt0xLgLMFTB6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggiD0nUoLmuyMeqgEzmOgaMBLWAAJSqdHOEoEp/IOzQViiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggMFQZWHV7+7yLre2qj38U9dwUuboxJR+7Z4SlgyQDVBR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFIFFVzGMT+Plm/tv3Z71M310Z1WVgI8f3tJqzxCIsZrlzF8ue9IosFDegjoNvPHgMN01SkgVl2rXSn7nFEH4D0=</c2pa:manifest></metadata></svg>
