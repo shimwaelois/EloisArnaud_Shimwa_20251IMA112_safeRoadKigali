@@ -2,94 +2,90 @@
 
 ## Project Information
 
-- **Student Name:** Shimwa Elois Arnaud
+- **Student:** Shimwa Elois Arnaud
 - **Student ID:** 20251IMA112
 - **Group:** D
 - **Course:** INSY 8311
 - **Database:** Oracle Database 21c XE
-- **PDB Name:** `FRI_20251IMA112_ELOIS_SR_DB`
-- **Repository:** [SafeRoad Kigali on GitHub](https://github.com/shimwaelois/EloisArnaud_Shimwa_20251IMA112_safeRoadKigali)
+- **PDB:** `FRI_20251IMA112_ELOIS_SR_DB`
+- **GitHub Repository:** [SafeRoad Kigali](https://github.com/shimwaelois/EloisArnaud_Shimwa_20251IMA112_safeRoadKigali)
 
 ---
 
 ## 1. Project Overview
 
-SafeRoad Kigali is a road traffic crash risk-pattern alert and police response database system. It is designed to organize road crash information, support analysis of crash patterns, record enforcement actions, and maintain an audit trail of database operations.
+SafeRoad Kigali is a road crash risk-pattern alert and police response database system. It is designed to organize road crash information, identify important crash patterns, maintain alerts, record enforcement actions, and support road safety decision-making.
 
-The project uses Oracle Database 21c XE and PL/SQL to manage crash records, calculate information, identify patterns, and enforce database rules.
+The system uses Oracle Database 21c XE and PL/SQL to manage crash records, apply business rules, generate reports, and maintain audit records.
 
 ## 2. Problem Statement
 
-Road traffic crashes are a serious road safety concern. Without an organized database, crash information can be difficult to manage, analyze, and use when planning police responses.
+Road traffic crashes are a major road safety concern. Police crash records contain useful information about crash circumstances, vehicles, road conditions, weather, and outcomes.
 
-SafeRoad Kigali provides a structured database solution for storing crash information, analyzing crash patterns, managing alerts, and recording enforcement activities.
+However, this information needs to be properly organized and analyzed to support effective monitoring and response.
+
+SafeRoad Kigali provides a structured database system for managing crash information and supporting the identification of risk patterns.
 
 ## 3. Project Objectives
 
-- Store road traffic crash information in a relational database.
-- Organize crash, vehicle, party, and person information.
+- Store and organize road crash records.
+- Maintain information about vehicles and people involved in crashes.
 - Analyze crash patterns using SQL and PL/SQL.
-- Generate and manage risk-pattern alerts.
-- Record enforcement actions.
-- Apply database security and operational restrictions.
-- Maintain audit records of allowed and denied operations.
-- Provide a foundation for a future live analytics dashboard and user interface.
+- Manage pattern alerts and enforcement actions.
+- Apply business rules to restrict certain database operations.
+- Record allowed and denied database operations in audit tables.
+- Support future dashboard-based monitoring through Oracle APEX.
 
 ## 4. Dataset Description
 
-### Dataset source
-
-**Title:** RW Police data 2013
+**Dataset:** RW Police data 2013
 
 **Authors:** Patel, A., Krebs, E., Andrade, L., Rulisa, S., Vissoci, J. R. N., and Staton, C. A.
 
-**Source:** [Figshare — RW Police data 2013](https://figshare.com/articles/New_draft_item/2058630)
+**Original source:** [Figshare — RW Police data 2013](https://figshare.com/articles/New_draft_item/2058630)
 
-**Related research paper:** [The epidemiology of road traffic injury hotspots in Kigali, Rwanda from police data](https://doi.org/10.1186/s12889-016-3359-4)
+**Related research paper:** https://doi.org/10.1186/s12889-016-3359-4
 
-**Collection period:** Road traffic crash reports from 1 January to 31 December 2013.
+**Dataset version:** Version 4, published 30 June 2016.
 
-**Download date:** Not recorded in the project documentation.
+**Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-### Raw dataset file
+**Project raw file:** `data/raw/hotspot_epi_rwanda_data_cleaned.csv`
 
-- **File:** `data/raw/hotspot_epi_rwanda_data_cleaned.csv`
-- **Format:** CSV
-- **File size:** 171,527 bytes (approximately 167.5 KiB)
-- **Records:** 2,588 data rows
-- **Columns:** 12
+**File format:** CSV
 
-The raw dataset contains information about crash outcomes, days and time bands, road and weather conditions, visibility, vehicle types, crash types, gender, and age.
+**File size:** 171,527 bytes (approximately 167.5 KiB).
 
-### Raw dataset columns
+**Raw records:** 2,588 data rows and 12 columns.
 
-`outcome`, `day_crash`, `hour_crash`, `road_type`, `road_condition`, `weather_condition`, `visibility`, `type_vehicle`, `type_vehicle2`, `gender`, `crash_type`, `age`.
+Each record represents a road traffic crash reported to Kigali Traffic Police in 2013.
 
-### Licence information
+The dataset contains information about crash outcomes, day and time, road type, road condition, weather, visibility, vehicles, crash type, gender, and age.
 
-The licence field on the Figshare record could not be independently verified during preparation of this documentation. The related research article states that the data made available through its repository is subject to a Creative Commons Public Domain Dedication (CC0) waiver unless otherwise stated. Users should verify the licence displayed on the specific Figshare record before redistributing the raw file.
+The cleaned CSV used in this project does not contain crash dates, districts, locations, or geographic coordinates. Therefore, the project does not claim to perform geographic or district-level analysis using this file.
 
-### Data quality observations
+### Data Quality Observations
 
-The raw dataset was examined for:
+The initial dataset quality assessment identified:
 
-- Duplicate records.
-- Empty rows.
-- Missing values.
-- Impossible ages.
-- Decimal values in coded fields.
-- Unlabelled numeric codes.
-- Repeated vehicle-type values.
+- 58 duplicate rows.
+- 1 completely empty row.
+- Missing values in several columns.
+- 3 impossible age values above 100.
+- Decimal values in age and coded numeric fields.
+- Numeric codes that require interpretation and lookup descriptions.
 
-The initial quality assessment identified 58 duplicate copies, one completely empty row, missing values in several columns, and three ages above 100.
+These issues were considered during data preparation and database design.
 
-**Important limitation:** The cleaned CSV used in this project does not contain crash dates, districts, locations, or geographic coordinates. Therefore, district-level and geographic hotspot analysis cannot be claimed from this file alone.
+The database contains 2,531 crash records, 4,703 crash-party records, and 2,463 crash-person records.
 
 ## 5. Database Design
 
-The project uses a relational database implemented in Oracle Database 21c XE.
+The database was implemented using Oracle Database 21c XE.
 
-The database includes the following main tables:
+The design separates crash information into related tables to improve organization, reduce duplication, and maintain referential integrity.
+
+### Main Tables
 
 - `CRASH`
 - `CRASH_PARTY`
@@ -104,193 +100,208 @@ The database includes the following main tables:
 - `ENFORCEMENT_ACTION`
 - `AUDIT_LOG`
 
-Additional Phase VI tables support security and auditing:
+Additional Phase VI security objects include `HOLIDAYS` and `SAFEROAD_AUDIT`.
 
-- `HOLIDAYS`
-- `SAFEROAD_AUDIT`
+### Database Design Documents
 
-### Database records
+- ERD: `PHASE IV/docs/design/erd.png`
+- Editable ERD: `PHASE IV/docs/design/erd.drawio`
+- ERD vector version: `PHASE IV/docs/design/erd.svg`
+- Data dictionary: `PHASE IV/docs/design/data_dictionary.md`
 
-The loaded database contains:
+## 6. Business Process
 
-- 2,531 crash records.
-- 4,703 crash-party records.
-- 2,463 crash-person records.
+The system supports the management of road crash records, analysis of crash patterns, alert management, and enforcement action recording.
 
-These figures refer to the loaded database, not the original raw CSV record count.
+The database is designed to support the following general process:
 
-### Database design documents
+1. Crash information is recorded.
+2. Crash and related party information is stored.
+3. Data is analyzed to identify patterns.
+4. Alerts are managed.
+5. Police enforcement actions are recorded.
+6. Database operations are audited.
 
-- [ERD image](PHASE%20IV/docs/design/erd.png)
-- [ERD editable file](PHASE%20IV/docs/design/erd.drawio)
-- [ERD SVG](PHASE%20IV/docs/design/erd.svg)
-- [Data dictionary](PHASE%20IV/docs/design/data_dictionary.md)
+The project documentation and initial business-process work are available in the `PHASE I` folder of this repository.
 
-## 6. Database Implementation
+## 7. PL/SQL Development
 
-The database was developed using Oracle Database 21c XE.
+PL/SQL was used to implement the database business logic.
 
-The project includes database structures, relationships, constraints, sequences, PL/SQL programs, triggers, and audit functionality.
-
-The working database PDB is:
-
-`FRI_20251IMA112_ELOIS_SR_DB`
-
-### PL/SQL procedures
-
-The project includes:
+### Procedures
 
 - `prc_record_action`
 - `prc_close_alert`
 - `prc_add_crash`
 - `prc_open_alerts_report`
 
-### PL/SQL functions
-
-The project includes:
+### Functions
 
 - `fn_party_count`
 - `fn_get_alert_status`
 - `fn_validate_age`
 - `fn_severe_count`
 
-### PL/SQL package
+### Package
 
-`PKG_SAFEROAD` groups related SafeRoad business logic.
+- `PKG_SAFEROAD`
 
-The implementation also uses explicit cursors, BULK COLLECT, and analytical functions such as `RANK`, `DENSE_RANK`, `LAG`, and `SUM OVER`.
+The package groups related business operations.
 
-## 7. Security, Triggers and Auditing
+The project also uses explicit cursors, `BULK COLLECT`, and analytical SQL functions, including:
 
-Phase VI implements database controls and auditing.
+- `RANK`
+- `DENSE_RANK`
+- `LAG`
+- `SUM() OVER`
 
-### Restricted-day control
+These features support data processing, reporting, and crash-pattern analysis.
 
-The function `fn_check_restricted_day` checks whether a date is:
+## 8. Security, Triggers, and Auditing
 
-- A registered public holiday.
-- A weekday.
-- An allowed weekend.
+Phase VI implements database controls using Oracle triggers and PL/SQL.
 
-### Database triggers
+The system checks whether an operation is performed on a restricted weekday or a registered public holiday.
 
-Triggers control INSERT, UPDATE, and DELETE operations on crash-related tables.
+The security implementation includes:
 
-The restrictions are applied to prevent the protected operations on weekdays and registered public holidays.
+- A `HOLIDAYS` table for registered holidays.
+- The `fn_check_restricted_day` function.
+- A compound trigger on the `CRASH` table.
+- Triggers protecting `CRASH_PARTY` and `CRASH_PERSON`.
+- The autonomous logging procedure `prc_log_phase6`.
+- The `SAFEROAD_AUDIT` table for recording database operations.
 
-### Audit logging
+### Security Tests
 
-The project uses:
+The project tested:
 
-- `HOLIDAYS`
-- `SAFEROAD_AUDIT`
-- `prc_log_phase6`
-- `trg_crash_control`
+- Allowed database operations on a weekend.
+- Denied INSERT operations on a registered holiday.
+- Denied UPDATE and DELETE operations on a registered holiday.
+- Audit records for allowed and denied operations.
+- A SQL injection-style input against a static SQL query.
 
-The audit mechanism records information including the database user, date and time, table, operation, result, and details of the attempt.
+The audit records include the database session username, operation, table, result, timestamp, and details.
 
-### Security testing
+The SQL injection test demonstrated that the supplied input was treated as data rather than executable SQL.
 
-The following tests were performed:
+## 9. Performance Analysis
 
-- Allowed operations on a weekend.
-- Denied INSERT operation on a registered holiday.
-- Denied UPDATE operation on a registered holiday.
-- Denied DELETE operation on a registered holiday.
-- Verification of denied-operation audit records.
-- Weekday and holiday classification tests.
-- SQL injection input test using a static SQL query.
+SQL Trace and TKPROF were used to examine database query performance.
 
-The SQL injection test confirmed that the supplied test string was treated as ordinary data rather than executable SQL.
+The project compared two transactions:
 
-## 8. SQL Trace and Performance Analysis
+- Transaction 1: separate count queries.
+- Transaction 2: a join query involving crash and crash-party records.
 
-SQL Trace and TKPROF were used to examine database operations.
+The comparison showed that the join transaction made fewer overall nonrecursive calls, while using more consistent buffer reads.
 
-The project contains two transaction trace analyses:
+Both transactions completed with very low execution times in the test environment.
 
-- Transaction 1: separate queries on crash and crash-party data.
-- Transaction 2: a join between crash and crash-party data.
+The trace files and performance comparison are stored in `PHASE VI/TRACES`.
 
-The comparison examined parsing, execution, fetching, CPU time, elapsed time, and consistent buffer reads.
+## 10. Innovation
 
-The results showed that Transaction 2 used fewer overall calls, while the main join accessed more consistent buffers than the separate-count approach.
+The proposed innovation is an **Oracle APEX analytics dashboard and police user interface** connected to the SafeRoad Oracle database.
 
-The performance comparison is documented in the Phase VI trace folder.
+The planned application includes:
 
-## 9. Innovation
+### Dashboard
 
-### Proposed innovation: Analytics Dashboard and Officer Interface
-
-The proposed innovation is an Oracle Application Express (APEX) application connected directly to the SafeRoad Oracle database.
-
-The planned application contains:
-
-**Analytics dashboard**
 - Crash statistics.
-- Crash trends by available categories.
+- Crash trends by available categories and time periods.
 - A list of open alerts.
 
-**Officer interface**
+### Police Interface
+
 - A form for recording crash information.
 - A form for recording enforcement actions.
-- Calls to existing PL/SQL procedures.
+- Database operations through existing PL/SQL procedures.
 
-Business rules will remain in the Oracle database rather than being duplicated in the user interface.
+The business rules will remain in the database rather than being implemented only in the user interface.
 
-**Implementation status:** The APEX application and live database connection are still in progress. They are not presented as completed functionality.
+**Implementation status:** Planned and under development. A live Oracle APEX connection and working application are required before this innovation can be demonstrated as completed.
 
-## 10. Data Pipeline
+## 11. Data Pipeline
 
 The project follows this general data pipeline:
 
-1. Obtain the original Kigali road traffic crash dataset.
-2. Examine data quality and prepare the relational database design.
-3. Create the Oracle database and project tables.
-4. Clean, transform, and load the crash records.
-5. Implement PL/SQL procedures, functions, packages, and analytical queries.
-6. Apply security rules, triggers, and audit logging.
-7. Develop the proposed APEX dashboard and officer interface.
-8. Produce reports and risk-pattern information to support road safety analysis.
+1. **Data source:** RW Police data 2013.
+2. **Data quality and design:** Data inspection, normalization, ERD, and data dictionary.
+3. **Database setup:** Oracle Database 21c XE and the SafeRoad PDB.
+4. **Data preparation and loading:** Preparation and loading of crash records.
+5. **Business logic:** PL/SQL procedures, functions, packages, and analytical queries.
+6. **Security and auditing:** Triggers, restricted-day checks, and audit records.
+7. **Innovation:** Planned Oracle APEX dashboard and user interface.
+8. **Results:** Reports, crash-pattern information, alerts, and enforcement records.
 
-The final pipeline diagram will be included in the project documentation.
+## 12. Challenges
 
-## 11. Challenges
+Some challenges encountered during development included:
 
-Some of the main project challenges included:
+- Handling missing and duplicate dataset records.
+- Converting raw dataset values into suitable database structures.
+- Maintaining relationships between crash, party, and person records.
+- Implementing and testing PL/SQL procedures, functions, and triggers.
+- Applying database restrictions without losing audit information.
+- Comparing SQL execution statistics using TKPROF.
+- Preparing a live user interface connected to the Oracle database.
 
-- Handling missing and duplicate data.
-- Converting raw data into relational database tables.
-- Managing foreign-key relationships during data loading.
-- Developing and testing PL/SQL programs.
-- Implementing database triggers and audit logging.
-- Comparing SQL execution performance using TKPROF.
-- Preparing a live application connected to the Oracle database.
+## 13. Future Improvements
 
-## 12. Future Improvements
-
-Future improvements may include:
+Future development may include:
 
 - Completing the live Oracle APEX application.
-- Adding verified geographic and district information.
-- Improving crash-risk analysis.
-- Adding more detailed analytical reports.
-- Implementing role-based access for different police officers.
-- Integrating additional and more recent crash datasets.
-- Improving the system's reporting and visualization features.
+- Adding role-based access control and demonstrating restricted-user access.
+- Improving crash-pattern detection.
+- Integrating datasets containing reliable crash dates and geographic coordinates.
+- Adding district and location-based analysis when suitable data becomes available.
+- Improving dashboard reporting and alert visualization.
+- Connecting the system to additional verified road safety data sources.
 
-## 13. References
+## 14. How to Run the Project
 
-Patel, A., Krebs, E., Andrade, L., Rulisa, S., Vissoci, J. R. N., & Staton, C. A. (2016). The epidemiology of road traffic injury hotspots in Kigali, Rwanda from police data. *BMC Public Health, 16*, Article 697. https://doi.org/10.1186/s12889-016-3359-4
+The project uses Oracle Database 21c XE.
 
-Patel, A., Krebs, E., Andrade, L., Rulisa, S., Vissoci, J. R. N., & Staton, C. A. (2016). *RW Police data 2013* [Data set]. Figshare. https://doi.org/10.6084/m9.figshare.2058630
+1. Install and configure Oracle Database 21c XE.
+2. Create or configure the project PDB: `FRI_20251IMA112_ELOIS_SR_DB`.
+3. Connect to the PDB using the project database administrator account.
+4. Execute the database setup and table creation scripts from the relevant phase folders.
+5. Load the prepared crash dataset.
+6. Execute the PL/SQL procedures, functions, and package scripts.
+7. Execute the trigger and security scripts.
+8. Run the test scripts and verification queries.
+9. Review the audit records and TKPROF performance reports.
 
-Oracle Corporation. (2021). *Oracle Database 21c documentation*. https://docs.oracle.com/en/database/oracle/oracle-database/21/
+Use the SQL scripts and documentation provided in the `PHASE I` through `PHASE VI` folders. Execute scripts in their documented dependency order.
+
+## 15. Repository Structure
+
+The repository is organized by project development phase:
+
+- `PHASE I` — Initial research and project planning.
+- `PHASE II` — Dataset and database analysis.
+- `PHASE III` — Database implementation and data preparation.
+- `PHASE IV` — Database design and documentation.
+- `PHASE V` — PL/SQL business logic.
+- `PHASE VI` — Security, triggers, auditing, and performance testing.
+
+Additional Phase VII documentation, innovation materials, pipeline diagrams, and final presentation materials are to be maintained in the repository as they are completed.
+
+## 16. References
+
+Patel, A., Krebs, E., Andrade, L., Rulisa, S., Vissoci, J. R. N., & Staton, C. A. (2016). The epidemiology of road traffic injury hotspots in Kigali, Rwanda from police data. *BMC Public Health, 16*, Article  kigali. https://doi.org/10.1186/s12889-016-3359-4
+
+Patel, A., Krebs, E., Andrade, L., Rulisa, S., Vissoci, J. R. N., & Staton, C. A. (2016). *RW Police data 2013* (Version 4) [Data set]. Figshare. https://doi.org/10.6084/m9.figshare.2058630
+
+Oracle. (2021). *Oracle Database PL/SQL Language Reference*. https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/
+
+Oracle. (2021). *Oracle Database SQL Language Reference*. https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/
 
 ---
 
-## 14. Project Repository
-
-All project files, SQL scripts, database documentation, testing evidence, and phase deliverables are maintained in this GitHub repository:
-
-[SafeRoad Kigali — GitHub Repository](https://github.com/shimwaelois/EloisArnaud_Shimwa_20251IMA112_safeRoadKigali)
+**Project:** SafeRoad Kigali  
+**Student:** Shimwa Elois Arnaud  
+**Student ID:** 20251IMA112  
+**Group:** D
